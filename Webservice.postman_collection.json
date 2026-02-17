@@ -1,0 +1,541 @@
+{
+  "info": {
+    "_postman_id": "13ad4455-5ac3-435b-a120-62b31609533f",
+    "name": "Webservice",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "25465089"
+  },
+  "item": [
+    {
+      "name": "Get Status",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [""],
+            "type": "text/javascript",
+            "packages": {}
+          }
+        }
+      ],
+      "protocolProfileBehavior": {
+        "followRedirects": true,
+        "disableUrlEncoding": false,
+        "disableCookies": false
+      },
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{authToken}}",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer"
+          }
+        ],
+        "url": {
+          "raw": "https://www.payamsms.com/report/webservice/status?ids=12&byCustomer=true",
+          "protocol": "https",
+          "host": ["www", "payamsms", "com"],
+          "path": ["report", "webservice", "status"],
+          "query": [
+            {
+              "key": "ids",
+              "value": "12"
+            },
+            {
+              "key": "byCustomer",
+              "value": "true"
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Send Multiple With One Src",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [""],
+            "type": "text/javascript",
+            "packages": {}
+          }
+        }
+      ],
+      "protocolProfileBehavior": {
+        "followRedirects": true,
+        "disableUrlEncoding": false,
+        "disableCookies": false
+      },
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{authToken}}",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n\t\"sender\": \"string\",\n\t\"smsItems\": [\n\t\t{\n\t\t\t\"recipient\": \"98xxxxx\",\n\t\t\t\"body\": \"string\",\n\t\t\t\"customerId\": \"string\",\n            \"sendDate\":\"2024-03-04 10:17:00\"\n\t\t}\n\t]\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": ""
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Send Multiple With One Src & Body",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [""],
+            "type": "text/javascript",
+            "packages": {}
+          }
+        }
+      ],
+      "protocolProfileBehavior": {
+        "followRedirects": true,
+        "disableUrlEncoding": false,
+        "disableCookies": false
+      },
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{authToken}}",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "POST",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n\t\"sender\": \"982000xxx\",\n\t\"body\": \"string\",\n    \"sendDate\":\"2024-03-04 10:17:00\",\n\t\"smsItems\": [\n\t\t{\n\t\t\t\"recipient\": \"98xxxxx\",\n\t\t\t\"customerId\": \"string\"\n\t\t}\n\t]\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "https://www.payamsms.com/panel/webservice/sendMultipleWithSrcBody",
+          "protocol": "https",
+          "host": ["www", "payamsms", "com"],
+          "path": ["panel", "webservice", "sendMultipleWithSrcBody"]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Send",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [""],
+            "type": "text/javascript",
+            "packages": {}
+          }
+        }
+      ],
+      "protocolProfileBehavior": {
+        "followRedirects": true,
+        "disableUrlEncoding": false,
+        "disableCookies": false
+      },
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{authToken}}",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer"
+          },
+          {
+            "key": "",
+            "value": ""
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "[\n\t{\n\t\t\"sender\": \"982000xxx\",\n\t\t\"recipient\": \"98xxxx\",\n\t\t\"body\": \"string\",\n\t\t\"customerId\": \"string\",\n        \"sendDate\":\"2024-03-04 10:17:00\"\n\t}\n]",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "https://www.payamsms.com/panel/webservice/send",
+          "protocol": "https",
+          "host": ["www", "payamsms", "com"],
+          "path": ["panel", "webservice", "send"]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Get Mo",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [""],
+            "type": "text/javascript",
+            "packages": {}
+          }
+        }
+      ],
+      "protocolProfileBehavior": {
+        "followRedirects": true,
+        "disableUrlEncoding": false,
+        "disableCookies": false
+      },
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{authToken}}",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "GET",
+        "header": [
+          {
+            "key": "accept",
+            "value": "*/*"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer "
+          }
+        ],
+        "url": {
+          "raw": "https://www.payamsms.com/report/webservice/mo?number=200050&id=12",
+          "protocol": "https",
+          "host": ["www", "payamsms", "com"],
+          "path": ["report", "webservice", "mo"],
+          "query": [
+            {
+              "key": "number",
+              "value": "200050"
+            },
+            {
+              "key": "id",
+              "value": "12"
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Get Balance",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [""],
+            "type": "text/javascript",
+            "packages": {}
+          }
+        }
+      ],
+      "protocolProfileBehavior": {
+        "followRedirects": true,
+        "disableUrlEncoding": false,
+        "disableCookies": false
+      },
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{authToken}}",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "GET",
+        "header": [
+          {
+            "key": "accept",
+            "value": "*/*"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer"
+          }
+        ],
+        "url": {
+          "raw": "https://www.payamsms.com/accounting/webservice/balance",
+          "protocol": "https",
+          "host": ["www", "payamsms", "com"],
+          "path": ["accounting", "webservice", "balance"]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Login",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "var jsonData = JSON.parse(responseBody);\r",
+              "pm.environment.set(\"authToken\", jsonData.access_token);"
+            ],
+            "type": "text/javascript",
+            "packages": {}
+          }
+        }
+      ],
+      "protocolProfileBehavior": {
+        "followRedirects": true,
+        "disableUrlEncoding": false,
+        "disableCookies": false
+      },
+      "request": {
+        "auth": {
+          "type": "basic",
+          "basic": [
+            {
+              "key": "username",
+              "value": "{{username}}",
+              "type": "string"
+            },
+            {
+              "key": "password",
+              "value": "{{password}}",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "POST",
+        "header": [
+          {
+            "key": "Accept-Language",
+            "value": "en,fa;q=0.9,la;q=0.8"
+          },
+          {
+            "key": "Connection",
+            "value": "keep-alive"
+          },
+          {
+            "key": "Content-Length",
+            "value": "0"
+          },
+          {
+            "key": "Origin",
+            "value": "null"
+          },
+          {
+            "key": "Sec-Fetch-Dest",
+            "value": "empty"
+          },
+          {
+            "key": "Sec-Fetch-Mode",
+            "value": "cors"
+          },
+          {
+            "key": "Sec-Fetch-Site",
+            "value": "cross-site"
+          },
+          {
+            "key": "User-Agent",
+            "value": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/127.0.0.0 Safari/537.36"
+          },
+          {
+            "key": "accept",
+            "value": "*/*"
+          },
+          {
+            "key": "sec-ch-ua",
+            "value": "\"Not)A;Brand\";v=\"99\", \"Google Chrome\";v=\"127\", \"Chromium\";v=\"127\""
+          },
+          {
+            "key": "sec-ch-ua-mobile",
+            "value": "?0"
+          },
+          {
+            "key": "sec-ch-ua-platform",
+            "value": "\"Windows\""
+          }
+        ],
+        "url": {
+          "raw": "https://www.payamsms.com/auth/oauth/token?systemName=SYSTEM&username=USERNAME&password=PASSWORD&scope=webservice&grant_type=password",
+          "protocol": "https",
+          "host": ["www", "payamsms", "com"],
+          "path": ["auth", "oauth", "token"],
+          "query": [
+            {
+              "key": "systemName",
+              "value": "SYSTEM"
+            },
+            {
+              "key": "username",
+              "value": "USERNAME"
+            },
+            {
+              "key": "password",
+              "value": "PASSWORD"
+            },
+            {
+              "key": "scope",
+              "value": "webservice",
+              "description": "default: webservice"
+            },
+            {
+              "key": "grant_type",
+              "value": "password",
+              "description": "default: password"
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Cancel Scheduled",
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{authToken}}",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n    \"serverId\":\"12345\",\r\n    \"cancelMessage\":\"Test\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "https://www.payamsms.com/panel/webservice/cancelScheduled",
+          "protocol": "https",
+          "host": ["www", "payamsms", "com"],
+          "path": ["panel", "webservice", "cancelScheduled"]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Scheduled List",
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{authToken}}",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "https://www.payamsms.com/panel/webservice/scheduledList?serverId=123456&customerId=654321&from=2024-03-04 00:00:00&to=2024-03-04 00:00:00&page=0&size=10",
+          "protocol": "https",
+          "host": ["www", "payamsms", "com"],
+          "path": ["panel", "webservice", "scheduledList"],
+          "query": [
+            {
+              "key": "serverId",
+              "value": "123456"
+            },
+            {
+              "key": "customerId",
+              "value": "654321"
+            },
+            {
+              "key": "from",
+              "value": "2024-03-04 00:00:00"
+            },
+            {
+              "key": "to",
+              "value": "2024-03-04 00:00:00"
+            },
+            {
+              "key": "page",
+              "value": "0"
+            },
+            {
+              "key": "size",
+              "value": "10"
+            }
+          ]
+        }
+      },
+      "response": []
+    }
+  ]
+}
